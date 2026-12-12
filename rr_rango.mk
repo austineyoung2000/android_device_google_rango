@@ -4,6 +4,10 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Pixel Essentials media flags must precede the RR common product.
+TARGET_ENABLE_RR_PIXEL_AUDIO := true
+TARGET_ENABLE_RR_PIXEL_HAPTICS := true
+
 # Inherit some common stuff
 $(call inherit-product, vendor/rr/config/common_full_foldable_book_telephony.mk)
 
@@ -28,6 +32,11 @@ WITH_GMS := true
 TARGET_FACE_UNLOCK_SUPPORTED := true
 TARGET_SUPPORTS_BLUR := true
 TARGET_SUPPORTS_QUICK_TAP := true
+
+# Opt in to the managed Pixel presets in Display > Colors.
+TARGET_ENABLE_RR_PIXEL_COLOR_PRESETS := true
+include frameworks/base/rr/pixel-colors/enable.mk
+
 TARGET_INCLUDE_LIVE_WALLPAPERS := true
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
