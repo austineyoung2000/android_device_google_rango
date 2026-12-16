@@ -19,6 +19,8 @@ include device/google/laguna/BoardConfig-common.mk
 ifeq ($(TARGET_PRODUCT),rr_rango)
 TARGET_SUPPORTS_PIXEL_CLEAR_CALLING := true
 TARGET_SUPPORTS_PIXEL_SMART_5G := true
+# Pixel Essentials excludes the Pixel 10 family from Battery Share.
+TARGET_SUPPORTS_PIXEL_BATTERY_SHARE := false
 endif
 
 # Kernel modules
